@@ -285,3 +285,29 @@ footer.site .legal{border-top:1px solid rgba(255,255,255,.15);padding-top:18px;f
 .demo-note b{display:block;font-size:13px;font-weight:700;color:#2A2A2A}
 .demo-note .en{display:block;direction:ltr;text-align:right;font-size:11.5px;color:#6B6B6B;margin-top:2px}
 @media(max-width:640px){.demo-note{padding:9px 11px;margin-top:10px}.demo-note b{font-size:12px}.demo-note .en{font-size:11px}}
+
+/* shared header/footer hosts, page cards, phone tabs */
+#navHost .site,#footHost .site{display:block}
+.navcards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.navcards a{display:block;background:var(--white);border:1px solid var(--sand-2);border-radius:18px;padding:20px 18px;text-decoration:none;color:var(--ink)}
+.navcards a b{display:block;font-size:17px;margin-bottom:6px}
+.navcards a span{font-size:13.5px;color:var(--muted)}
+.navcards a:hover{border-color:var(--teal-3)}
+.tabs{display:none}
+@media(max-width:900px){
+  .navcards{grid-template-columns:1fr 1fr;gap:10px}
+  .navcards a{padding:16px 14px}
+  .tabs{display:flex;position:fixed;inset-inline:0;bottom:0;background:var(--white);border-top:1px solid var(--sand-2);padding:9px 6px calc(9px + env(safe-area-inset-bottom));justify-content:space-around;z-index:40}
+  .tabs a{font-size:11.5px;color:var(--muted);text-decoration:none;padding:3px 8px}
+  .tabs a.on{color:var(--teal);font-weight:700}
+  body{padding-bottom:64px}
+}
+
+/* phone header: brand + whatsapp on one row, nav pills scroll under them */
+@media(max-width:900px){
+  header.site .bar{height:auto;flex-wrap:wrap;padding-top:8px;padding-bottom:10px;gap:8px}
+  nav.main{order:3;width:100%;margin:0;overflow-x:auto;flex-wrap:nowrap;gap:2px;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+  nav.main a{white-space:nowrap;padding:7px 10px;font-size:13px}
+  .btn-wa span{display:none}
+  .btn-wa{padding:10px 12px}
+}
