@@ -80,34 +80,61 @@
   }
 
   /* ---------- HOME ---------- */
+  function filterState() {
+    const params = new URLSearchParams(location.search);
+    return { spec: params.get('spec') || '', area: params.get('area') || '', day: params.get('day') || 'any' };
+  }
+
+  /* ---------- HOME ---------- */
   function initHome() {
     const img = $('#heroImg');
     if (img && window.IMGS) img.src = IMGS.hero;
 
     const specSel = $('#specSel'), areaSel = $('#areaSel'), daySel = $('#daySel');
+    if (!specSel || !areaSel || !daySel) return;
     SPECIALTIES.forEach(s => specSel.insertAdjacentHTML('beforeend', '<option value="' + s.id + '">' + s.name + ' — ' + s.desc + '</option>'));
     AREAS.slice(1).forEach(a => areaSel.insertAdjacentHTML('beforeend', '<option value="' + a + '">' + a + '</option>'));
 
-    $('#specCount').textContent = SPECIALTIES.length + ' تخصص';
-    $('#specs').innerHTML = SPECIALTIES.map(s =>
-      '<button class="spec" data-spec="' + s.id + '">' +
+    const form = $('#searchForm');
+    if (form) form.addEventListener('submit', e => {
+      e.preventDefault();
+      const q = [];
+      if (specSel.value) q.push('spec=' + encodeURIComponent(specSel.value));
+      if (areaSel.value) q.push('area=' + encodeURIComponent(areaSel.value));
+      if (daySel.value && daySel.value !== 'any') q.push('day=' + encodeURIComponent(daySel.value));
+      location.href = 'doctors.html' + (q.length ? '?' + q.join('&') : '');
+    });
+  }
+
+  /* ---------- SPECIALTIES ---------- */
+  function initSpecialties() {
+    const box = $('#specs');
+    if (!box) return;
+    const count = $('#specCount');
+    if (count) count.textContent = SPECIALTIES.length + ' تخصص';
+    box.innerHTML = SPECIALTIES.map(s =>
+      '<button class="spec" type="button" data-href="doctors.html?spec=' + encodeURIComponent(s.id) + '">' +
         '<span class="ic">' + icon(s.icon) + '</span>' +
         '<b>' + s.name + '</b><span>' + s.desc + '</span>' +
       '</button>').join('');
+    box.addEventListener('click', e => {
+      const b = e.target.closest('.spec');
+      if (b && b.dataset.href) location.href = b.dataset.href;
+    });
+  }
 
-    $('#areaPills').innerHTML = AREAS.map(a =>
-      '<button class="pill' + (a === 'الكل' ? ' on' : '') + '" data-area="' + (a === 'الكل' ? '' : a) + '">' + a + '</button>').join('');
+  /* ---------- DOCTORS ---------- */
+  function initDoctors() {
+    const areaPills = $('#areaPills'), docs = $('#docs');
+    if (!areaPills || !docs) return;
+    const state = filterState();
+    const sub = $('#docsSub'), countEl = $('#docCount'), empty = $('#empty');
 
-    const params = new URLSearchParams(location.search);
-    const state = { spec: params.get('spec') || '', area: params.get('area') || '', day: 'any' };
-    if (state.spec) specSel.value = state.spec;
-    if (state.area) areaSel.value = state.area;
+    areaPills.innerHTML = AREAS.map(a =>
+      '<button class="pill' + (a === 'الكل' && !state.area ? ' on' : '') + '" type="button" data-area="' + (a === 'الكل' ? '' : a) + '">' + a + '</button>').join('');
 
     function sync() {
-      $$('.spec').forEach(b => b.classList.toggle('on', b.dataset.spec === state.spec));
       $$('#areaPills .pill').forEach(b => b.classList.toggle('on', (b.dataset.area || '') === state.area));
-      specSel.value = state.spec;
-      areaSel.value = state.area;
     }
 
     function render() {
@@ -124,13 +151,13 @@
       const bits = [];
       if (specName) bits.push(specName);
       if (state.area) bits.push(state.area);
-      $('#docsSub').textContent = bits.length
+      if (sub) sub.textContent = bits.length
         ? 'دكاترة ' + bits.join(' في ') + (list.length ? '.' : ' — مفيش نتايج.')
         : 'كل الدكاترة في القاهرة والجيزة.';
-      $('#docCount').textContent = list.length + ' دكتور';
-      $('#empty').style.display = list.length ? 'none' : 'block';
+      if (countEl) countEl.textContent = list.length + ' دكتور';
+      if (empty) empty.style.display = list.length ? 'none' : 'block';
 
-      $('#docs').innerHTML = list.map(d => {
+      docs.innerHTML = list.map(d => {
         const nxt = nextSlot(d);
         return '<article class="doc" data-id="' + d.id + '">' +
           '<div class="mono">' + initials(d.name) + '</div>' +
@@ -142,44 +169,24 @@
               '<span class="stars">' + STAR + d.rating.toFixed(1) + ' <span style="color:var(--muted);font-weight:600">(' + d.reviewsCount + ')</span></span>' +
               '<span class="fee">الكشف <b>' + d.fee + '</b> ج.م</span>' +
               (nxt ? '<span class="next">أقرب ميعاد ' + nxt + '</span>' : '<span class="next off">' + (d.open ? 'احجز في أقرب يوم' : 'مغلق مؤقتاً') + '</span>') +
-              '<button class="book">احجز ميعاد</button>' +
+              '<button class="book" type="button">احجز ميعاد</button>' +
             '</div>' +
           '</div>' +
         '</article>';
       }).join('');
     }
 
-    $('#specs').addEventListener('click', e => {
-      const b = e.target.closest('.spec');
-      if (!b) return;
-      state.spec = state.spec === b.dataset.spec ? '' : b.dataset.spec;
-      sync(); render();
-      $('#doctors').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
-    $('#areaPills').addEventListener('click', e => {
+    areaPills.addEventListener('click', e => {
       const b = e.target.closest('.pill');
       if (!b) return;
       state.area = b.dataset.area || '';
       sync(); render();
     });
-    $('#docs').addEventListener('click', e => {
+    docs.addEventListener('click', e => {
       const card = e.target.closest('.doc');
       if (!card) return;
       location.href = 'doctor.html?id=' + card.dataset.id;
     });
-    $('#searchForm').addEventListener('submit', e => {
-      e.preventDefault();
-      state.spec = specSel.value;
-      state.area = areaSel.value;
-      state.day = daySel.value;
-      sync(); render();
-      $('#doctors').scrollIntoView({ behavior: 'smooth', block: 'start' });
-      const n = $$('#docs .doc').length;
-      toast(n ? 'لقينا ' + n + ' دكتور بالمواصفات دي' : 'مفيش نتايج — جرّب توسّع البحث');
-    });
-    specSel.addEventListener('change', () => { state.spec = specSel.value; sync(); render(); });
-    areaSel.addEventListener('change', () => { state.area = areaSel.value; sync(); render(); });
-    daySel.addEventListener('change', () => { state.day = daySel.value; render(); });
 
     sync(); render();
   }
@@ -442,6 +449,8 @@
   document.addEventListener('DOMContentLoaded', () => {
     const page = document.body.dataset.page;
     if (page === 'home') initHome();
+    else if (page === 'specialties') initSpecialties();
+    else if (page === 'doctors') initDoctors();
     else if (page === 'doctor') initDoctor();
     else if (page === 'booking') initBooking();
     else if (page === 'bookings') initBookings();
