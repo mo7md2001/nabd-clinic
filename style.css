@@ -263,7 +263,7 @@ footer.site .legal{border-top:1px solid rgba(255,255,255,.15);padding-top:18px;f
   .wrap{padding-inline:16px}
   header.site .bar{height:64px;gap:10px}
   .logo b{font-size:18px}
-  .logo span{display:none}
+  .logo span span{display:none}
   nav.main a{padding:8px 11px;font-size:13.5px}
   .btn-wa span{display:none}
   .hero{padding:26px 0 0}
