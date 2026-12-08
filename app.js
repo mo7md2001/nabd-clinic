@@ -303,7 +303,7 @@
       '<div class="fact"><span>المواعيد</span><b>' + doc.hours + '</b></div>' +
       '<div class="fact"><span>الانتظار المتوقع</span><b>' + doc.wait + '</b></div>' +
       '<div class="fact"><span>التأمين المقبول</span><b>' + (doc.insurance.length ? doc.insurance.join(' · ') : 'كاش فقط') + '</b></div>' +
-      '<div class="fact"><span>الاستفسار</span><b><a href="https://wa.me/201063705088" target="_blank" rel="noopener" style="color:var(--teal-3)">واتساب نبض</a></b></div>';
+      '<div class="fact"><span>الاستفسار</span><b><a href="https://wa.me/201000000000" target="_blank" rel="noopener" style="color:var(--teal-3)">واتساب نبض</a></b></div>';
 
     renderSlots(); updateTicket();
   }
