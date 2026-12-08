@@ -11,28 +11,10 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-page="home">
-
-<header class="site">
-  <div class="wrap bar">
-    <a class="logo" href="index.html">
-      <span class="mark"><svg viewBox="0 0 24 24"><path d="M2 12h4l2-6 3 12 2.5-7 2 4h6.5"/></svg></span>
-      <span><b>نبض</b><span>حجز عيادات</span></span>
-    </a>
-    <nav class="main">
-      <a href="index.html" class="on">الرئيسية</a>
-      <a href="index.html#doctors">الأطباء</a>
-      <a href="bookings.html">حجوزاتي</a>
-    </nav>
-    <a class="btn-wa" href="https://wa.me/201000000000?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AD%D8%AC%D8%B2%20%D9%85%D9%8A%D8%B9%D8%A7%D8%AF" target="_blank" rel="noopener">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.6-.1a12 12 0 0 1-4.4-2.7 11 11 0 0 1-2.1-3.1c-.2-.6-.2-1.2 0-1.7.2-.4.9-1.1 1.2-1.2.3-.1.6 0 .8.3l.8 1.4c.1.3.1.5-.1.7l-.5.6c-.2.2-.2.4-.1.6.4.7 1 1.4 1.7 1.9.5.4 1 .7 1.5.9.3.1.5 0 .6-.1l.6-.7c.2-.2.4-.2.7-.1l1.4.7c.3.2.4.5.3.9Z"/></svg>
-      <span>استشارة واتساب</span>
-    </a>
-  </div>
-</header>
+<div id="navHost"></div>
 <div class="wrap"><div class="demo-note" role="note"><b>موقع تجريبي للعرض — من فضلك ما تحجزش مواعيد حقيقية ولا تدخل بيانات حقيقية.</b><span class="en">Portfolio demo — please do not make real bookings or enter real details.</span></div></div>
 
-<div class="wrap">
-  <section class="hero">
+<section class="hero">
     <div class="inner">
       <div>
         <h1>احجز ميعادك عند دكتور <em>بثقة</em>، من غير مكالمات.</h1>
@@ -72,95 +54,25 @@
         <div class="badge-float"><i></i><span>٨ تخصصات · ٦ مناطق · حجز فوري</span></div>
       </div>
     </div>
-  </section>
-</div>
-
-<div class="pulse"><svg viewBox="0 0 1200 26" preserveAspectRatio="none"><path d="M0 13h140l14-8 12 16 14-20 16 22 12-10h150l14-6 12 12 14-14 16 16 12-8h150l14-8 12 16 14-20 16 22 12-10h150l14-6 12 12 14-14 16 16 12-8h150"/></svg></div>
-
-<div class="wrap">
+  </section><div class="wrap">
   <section class="block">
-    <div class="sec-head">
-      <div>
-        <h2>التخصصات</h2>
-        <p>اضغط على التخصص تشوف الدكاترة المتاحين فيه.</p>
-      </div>
-      <span class="pill-count" id="specCount"></span>
-    </div>
-    <div class="specs" id="specs"></div>
-  </section>
-
-  <section class="block" id="doctors" style="padding-top:0">
-    <div class="sec-head">
-      <div>
-        <h2>الأطباء المتاحين</h2>
-        <p id="docsSub">كل الدكاترة في القاهرة والجيزة.</p>
-      </div>
-      <span class="pill-count" id="docCount"></span>
-    </div>
-    <div class="filters" id="areaPills"></div>
-    <div class="docs" id="docs"></div>
-    <p id="empty" style="display:none;background:#fff;border-radius:18px;padding:26px;text-align:center;color:var(--muted)">
-      مفيش دكاترة بالمواصفات دي. جرّب تخصص تاني أو منطقة تانية.
-    </p>
-  </section>
-
-  <section class="block" style="padding-top:0">
-    <div class="sec-head"><div><h2>إزاي بيشتغل؟</h2><p>تلات خطوات من غير ما تستنى على التليفون.</p></div></div>
-    <div class="steps">
-      <div class="step rv"><div class="n">١</div><h4>اختار الدكتور</h4><p>فلتر بالتخصص والمنطقة، وشوف تقييم كل دكتور والكشف كام والانتظار قد إيه.</p></div>
-      <div class="step rv"><div class="n">٢</div><h4>اختار الميعاد</h4><p>المواعيد المعروضة هي الفاضية فعلاً. اختار اليوم والساعة اللي تناسبك.</p></div>
-      <div class="step rv"><div class="n">٣</div><h4>أكد واستلم رقمك</h4><p>اكتب اسمك ورقم تليفونك، ويوصلك رقم مرجعي تقدر تدخل بيه على حجوزاتي في أي وقت.</p></div>
-    </div>
-  </section>
-
-  <section class="block" style="padding-top:0">
-    <div class="band">
-      <div>
-        <h3>محتاج دكتور بسرعة؟</h3>
-        <p>ابعتلنا على واتساب وهنساعدك تختار التخصص الصح والميعاد الأقرب.</p>
-      </div>
-      <div class="actions">
-        <a class="btn-wa" href="https://wa.me/201000000000?text=%D9%85%D8%AD%D8%AA%D8%A7%D8%AC%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%85%D9%8A%D8%B9%D8%A7%D8%AF%20%D8%A8%D8%B3%D8%B1%D8%B9%D8%A9" target="_blank" rel="noopener">كلّمنا على واتساب</a>
-        <a class="btn-line" href="bookings.html">حجوزاتي</a>
-      </div>
+    <div class="sec-head"><div><h2>كل حاجة في صفحتها</h2><p>اختار من الكروت، أو من القائمة فوق.</p></div></div>
+    <div class="navcards">
+      <a href="specialties.html"><b>التخصصات</b><span>٨ تخصصات — من الباطنة للأسنان</span></a>
+      <a href="doctors.html"><b>الأطباء المتاحين</b><span>كل الدكاترة في القاهرة والجيزة</span></a>
+      <a href="how.html"><b>إزاي بيشتغل؟</b><span>تلات خطوات للحجز</span></a>
+      <a href="contact.html"><b>تواصل معانا</b><span>محتاج دكتور بسرعة؟</span></a>
     </div>
   </section>
 </div>
 
-<footer class="site">
-  <div class="wrap">
-    <div class="cols">
-      <div>
-        <a class="logo" href="index.html">
-          <span class="mark"><svg viewBox="0 0 24 24"><path d="M2 12h4l2-6 3 12 2.5-7 2 4h6.5"/></svg></span>
-          <span><b>نبض</b><span>حجز عيادات</span></span>
-        </a>
-        <p style="font-size:14px;margin:14px 0 0;max-width:34ch">منصة حجز عيادات: مواعيد حقيقية، تأكيد فوري، وإدارة كاملة للحجز من الموبايل.</p>
-      </div>
-      <div>
-        <h5>روابط</h5>
-        <a href="index.html">الرئيسية</a>
-        <a href="index.html#doctors">الأطباء</a>
-        <a href="bookings.html">حجوزاتي</a>
-      </div>
-      <div>
-        <h5>تواصل</h5>
-        <a href="https://wa.me/201000000000" target="_blank" rel="noopener">واتساب</a>
-        <a href="tel:+201000000000">+20 100 000 0000</a>
-        <a href="index.html#doctors">كل التخصصات</a>
-      </div>
-    </div>
-    <div class="legal">
-      <span>© ٢٠٢٦ نبض. موقع تجريبي — بيانات الأطباء والأسعار للعرض.</span>
-      <span>القاهرة والجيزة</span>
-    </div>
-  </div>
-</footer>
-
+<div id="footHost"></div>
+<nav class="tabs" id="tabsHost"></nav>
 <div class="toast" id="toast"></div>
 <script src="data.js"></script>
 <script src="imgs-1.js"></script>
 <script src="imgs-2.js"></script>
+<script src="nav.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
