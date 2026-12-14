@@ -1,4 +1,4 @@
-/* Nabd — sample clinic data. Doctors, clinics and prices are illustrative. */
+/* Nabeeq — sample clinic data. Doctors, clinics and prices are illustrative. */
 
 const SPECIALTIES = [
   { id: 'internal', name: 'باطنة', icon: 'stethoscope', desc: 'فحص عام وأمراض مزمنة' },
@@ -16,7 +16,7 @@ const AREAS = ['الكل', 'الدقي', 'المهندسين', 'مدينة نص�
 const DOCTORS = [
   {
     id: 1, name: 'د. هالة منصور', spec: 'internal', specName: 'باطنة', title: 'استشاري باطنة وجهاز هضمي',
-    area: 'الدقي', clinic: 'مركز نبض الطبي — الدقي', address: '١٢ شارع مصدق، الدور الثالث، الدقي',
+    area: 'الدقي', clinic: 'مركز نَبيق الطبي — الدقي', address: '١٢ شارع مصدق، الدور الثالث، الدقي',
     fee: 350, rating: 4.9, reviewsCount: 268, years: 16, open: true,
     hours: 'السبت — الخميس · ٤:٠٠ م — ٩:٠٠ م', wait: '١٠ دقايق انتظار',
     insurance: ['متكاملة', 'أليانز', 'مصر للتأمين'],
@@ -96,7 +96,7 @@ const DOCTORS = [
   },
   {
     id: 8, name: 'د. يوسف نبيل', spec: 'ent', specName: 'أنف وأذن', title: 'أخصائي أنف وأذن وحنجرة',
-    area: 'الدقي', clinic: 'مركز نبض الطبي — الدقي', address: '١٢ شارع مصدق، الدور الأرضي، الدقي',
+    area: 'الدقي', clinic: 'مركز نَبيق الطبي — الدقي', address: '١٢ شارع مصدق، الدور الأرضي، الدقي',
     fee: 280, rating: 4.5, reviewsCount: 121, years: 7, open: true,
     hours: 'الأحد، الثلاثاء، الخميس · ٥:٠٠ — ١٠:٠٠ م', wait: '١٥ دقيقة انتظار',
     insurance: ['مصر للتأمين'],
