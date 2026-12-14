@@ -1,4 +1,4 @@
-/* نبض — الهيدر والفوتر وقائمة الموبايل المشتركة بين كل الصفحات */
+/* نَبيق — الهيدر والفوتر وقائمة الموبايل المشتركة بين كل الصفحات */
 (function () {
   'use strict';
   var LINKS = [
@@ -16,7 +16,7 @@
     ['bookings.html', 'حجوزاتي']
   ];
   var WA = 'https://wa.me/201000000000';
-  var LOGO = '<span class="mark"><svg viewBox="0 0 24 24"><path d="M2 12h4l2-6 3 12 2.5-7 2 4h6.5"/></svg></span><span><b>نبض</b><span>حجز عيادات</span></span>';
+  var LOGO = '<span class="mark"><svg viewBox="0 0 24 24"><path d="M2 12h4l2-6 3 12 2.5-7 2 4h6.5"/></svg></span><span><b>نَبيق</b><span>حجز عيادات</span></span>';
 
   function here() {
     var f = location.pathname.split('/').pop();
@@ -51,7 +51,7 @@
             '<a href="' + WA + '" target="_blank" rel="noopener">اسأل عن الديمو</a>' +
             '<a href="tel:+201000000000">+20 100 000 0000</a>' +
             '<a href="contact.html">كل التخصصات</a></div>' +
-        '</div><div class="legal"><span>© ٢٠٢٦ نبض. موقع تجريبي — بيانات الأطباء والأسعار للعرض.</span><span>القاهرة والجيزة</span></div></div></footer>';
+        '</div><div class="legal"><span>© ٢٠٢٦ نَبيق. موقع تجريبي — بيانات الأطباء والأسعار للعرض.</span><span>القاهرة والجيزة</span></div></div></footer>';
     }
 
     var tabs = document.getElementById('tabsHost');
