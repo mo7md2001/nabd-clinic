@@ -1,4 +1,4 @@
-/* Nabd — نبض · clinic booking app
+/* Nabeeq — نَبيق · clinic booking app
    Pages: home (index), doctor, booking, bookings. Data in data.js, photos in imgs.js. */
 
 (function () {
@@ -197,7 +197,7 @@
     const doc = DOCTORS.find(d => d.id === id);
     if (!doc) { location.replace('index.html'); return; }
 
-    document.title = doc.name + ' — ' + doc.specName + ' | نبض';
+    document.title = doc.name + ' — ' + doc.specName + ' | نَبيق';
 
     $('#pcard').innerHTML =
       '<div class="phead">' +
@@ -310,7 +310,7 @@
       '<div class="fact"><span>المواعيد</span><b>' + doc.hours + '</b></div>' +
       '<div class="fact"><span>الانتظار المتوقع</span><b>' + doc.wait + '</b></div>' +
       '<div class="fact"><span>التأمين المقبول</span><b>' + (doc.insurance.length ? doc.insurance.join(' · ') : 'كاش فقط') + '</b></div>' +
-      '<div class="fact"><span>الاستفسار</span><b><a href="https://wa.me/201000000000" target="_blank" rel="noopener" style="color:var(--teal-3)">واتساب نبض</a></b></div>';
+      '<div class="fact"><span>الاستفسار</span><b><a href="https://wa.me/201000000000" target="_blank" rel="noopener" style="color:var(--teal-3)">واتساب نَبيق</a></b></div>';
 
     renderSlots(); updateTicket();
   }
@@ -388,7 +388,7 @@
       $('#sClinic').textContent = d.clinic + ' · ' + d.address;
       $('#sWhen').textContent = dayLabel(parseISO(b.date)) + ' — ' + fmtTime(b.min);
       $('#sFee').textContent = money(d.fee);
-      document.title = 'تم تأكيد الحجز ' + b.ref + ' — نبض';
+      document.title = 'تم تأكيد الحجز ' + b.ref + ' — نَبيق';
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }
